@@ -8,6 +8,8 @@ sidebar:
 
 Sometimes the quickest way to find out what's going on inside a pod is to look around from the inside. The Shell lets you run simple commands directly in your pod's app container, right from the dashboard.
 
+We don't allow direct SSH access to pods, so the Shell is the closest you get to it. It runs a few general Linux commands, plus a few commands specific to each app for common maintenance and troubleshooting tasks. Check the [App Help](/apps) page for your app to see which app-specific commands you can run in the Shell.
+
 ## Opening the Shell
 
 :::caution
@@ -51,5 +53,7 @@ Folder names differ between apps. Use the same paths you see over [SFTP](/manage
 - **Stopping a command**: Click *Stop* or press Ctrl+C. If you start a new command while another one is still running in the same pod, the Shell offers *Show running command* or *Stop it*.
 - **Available tools depend on the app**: Each app runs in its own container image, built by the app's authors. Minimal images may lack common tools like `curl`, `less` or even `bash`.
 - **Changes outside volumes don't persist**: Only files in your pod's persistent volumes (the ones you see over SFTP) survive restarts and updates. Anything else is reset. See [Editing App Files or Source Code](/faq/apps#editing-app-files-or-source-code).
+
+Remember that the app-specific commands you can run differ between apps. Check the [App Help](/apps) page for your app before you start.
 
 If you're stuck, see [Troubleshooting a Pod](/manage/debug) for other checks, or click *Report Issue* on your pod card and include the commands you ran and their output.
