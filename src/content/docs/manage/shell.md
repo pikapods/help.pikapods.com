@@ -47,9 +47,10 @@ Folder names differ between apps. Use the same paths you see over [SFTP](/manage
 ## Things to Know
 
 - **One command at a time, not a full shell**: Commands can ask for confirmations and passwords, and you answer them in the Shell. Shells, editors (like `vi` or `nano`), interactive consoles (like `php -a` or `python`) and live views (like `top` or `tail -f`) are blocked.
+- **You're already inside the container**: Don't prefix commands with `docker exec`, `docker compose` or similar. Those tools don't exist inside the container. Type only the command itself, so instead of `docker exec mycontainer ls /data`, run `ls /data`.
 - **Time limit**: Commands can run for up to 10 minutes. A command waiting for an answer is stopped after 5 minutes without one. You can close the Shell while a command runs and reopen it later.
 - **Stopping a command**: Click *Stop* or press Ctrl+C. If you start a new command while another one is still running in the same pod, the Shell offers *Show running command* or *Stop it*.
-- **Available tools depend on the app**: Each app runs in its own container image, built by the app's authors. Minimal images may lack common tools like `curl`, `less` or even `bash`.
+- **Available tools depend on the app**: Each app runs in its own container image, built by the app's authors. Minimal images may lack common tools like `curl`, `less` or even `bash`. Some apps use *distroless* images that contain little more than the app itself, so even basic commands like `ls` or `cat` won't work. Check the app's documentation for the commands it supports.
 - **Changes outside volumes don't persist**: Only files in your pod's persistent volumes (the ones you see over SFTP) survive restarts and updates. Anything else is reset. See [Editing App Files or Source Code](/faq/apps#editing-app-files-or-source-code).
 
 If you're stuck, see [Troubleshooting a Pod](/manage/debug) for other checks, or click *Report Issue* on your pod card and include the commands you ran and their output.
