@@ -1,6 +1,6 @@
 ---
 title: Email & Network
-description: "Questions about sending email from apps, IPv6, proxy headers, data centers and time zones."
+description: "Questions about sending email from apps, outbound connections, IP addresses, proxy headers, data centers and time zones."
 sidebar:
   order: 3
 ---
@@ -20,6 +20,25 @@ Where to enter them depends on the app. Some have an email section in their own 
 
 ## IPv6 Support
 All our servers are reachable via both IPv4 and IPv6.
+
+
+## Outbound Connections
+Pods can open outbound connections to any host over IPv4 and IPv6. This includes HTTP and HTTPS (ports 80 and 443) and the SMTP submission ports 465 and 587. There is nothing to enable for this. The only exception is port 25, which is blocked to prevent spam from our systems.
+
+If your app can't reach an external service or runs into timeouts, the connection is usually rejected on the side of that service. Check the exact error under *Troubleshooting > Logs* and ask the service whether it blocks the [IP address of your pod](#pod-ip-addresses).
+
+
+## Pod IP Addresses
+The IP addresses of a pod aren't guaranteed to be static and there is no fixed range to add to an allowlist. In practice a pod stays on the same server for years and its addresses only change when it's moved to another server, so changes are rare.
+
+The current IPv4 and IPv6 addresses are the ones your pod's `.pikapod.net` hostname resolves to. Outbound connections from the pod use the same addresses:
+
+```sh
+dig a your-pod.pikapod.net +short
+dig aaaa your-pod.pikapod.net +short
+```
+
+If a service that allowlists your pod by IP stops working, look up the addresses again. Where a service supports it, allowlisting by hostname avoids the problem.
 
 
 ## Proxy Headers

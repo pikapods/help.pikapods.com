@@ -42,6 +42,18 @@ For the endpoint, be sure to use the hostname **without** the bucket name prepen
 
 After entering and verifying those settings, you can trigger your first backup via *More > Backup*, or enable **Enable daily automated backups** in *⚙️ Edit Pod Settings* > *Backups*. Daily automated backups briefly pause your pod each day between midnight and 6 AM in your time zone to ensure a consistent backup. Depending on the size of the pod's files and database, a backup can take several minutes. After a successful backup, the date and time will be shown in the pod's overview and in *⚙️ Edit Pod Settings* > *Backups*.
 
+### Large First Backups
+
+The first backup has to upload all data of the pod, and every backup run has a time limit. On pods with a lot of data, the first run can be stopped before it finishes. In this case no successful backup is shown yet and the notification email has an error like `backup.yml killed after 7170s`. After several failed runs in a row, daily automated backups are disabled.
+
+No uploaded data is lost when this happens. Restic [resumes an interrupted backup](https://restic.readthedocs.io/en/stable/faq.html#will-restic-resume-an-interrupted-backup), so every run gets further than the one before. To get past the first backup:
+
+1. Turn **Enable daily automated backups** back on in *⚙️ Edit Pod Settings* > *Backups*, if it was disabled.
+2. Start a run by hand via *More > Backup*. If it's stopped again, start another one, until a run completes.
+3. Leave **Prune old backups after 60 days** off until the first backup has completed.
+
+Later backups only upload changed data and are much faster.
+
 ### Save Your Repository Password
 
 With backups configured, *⚙️ Edit Pod Settings* > *Backups* also shows a **Repository URL** and a **Repository Password**. The password encrypts your backup and is the only way to decrypt it again.
