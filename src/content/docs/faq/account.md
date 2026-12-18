@@ -49,7 +49,7 @@ You can see which pricing version a pod uses next to its estimated monthly cost 
 
 
 ## Account Limits
-To ensure system stability, every account is subject to limits on the amount of CPU cores, memory and disk storage it can use. You can view these limits in the control panel under *Account > Usage & Limits* (under *Account Limits*). To avoid abuse, new accounts start with lower limits. After you make the first top-up to your account, your limits will increase to 10 pods and 2 TB of storage. If you need more than that, please just send an email to [hello@pikapods.com](mailto:hello@pikapods.com).
+To ensure system stability, every account is subject to limits on the amount of CPU cores, memory and disk storage it can use. You can view these limits in the control panel under *Account > Usage & Limits* (under *Account Limits*). To avoid abuse, new accounts start with lower limits. After you make the first top-up to your account, your limits will increase to 10 pods and 2 TB of storage. If you need more than that, you can raise your limits yourself under *Account > Increase Limits*.
 
 
 ## Business Use and Service Level

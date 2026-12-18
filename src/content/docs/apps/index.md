@@ -39,6 +39,7 @@ Setup tips and fixes for specific apps. You can also reach these pages via *FAQ*
 - [Shlink](/apps/shlink)
 - [SilverBullet](/apps/silverbullet)
 - [The Lounge](/apps/thelounge)
+- [Twenty CRM](/apps/twenty)
 - [Umami](/apps/umami)
 - [Uptime Kuma](/apps/uptime-kuma)
 - [WordPress](/apps/wordpress)

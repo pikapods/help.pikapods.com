@@ -16,6 +16,7 @@ If your pod won't load, shows an error, or feels slow, use the symptom table bel
 | **HTTP 500 or blank page** | Wrong or missing *Env Vars*, full storage, broken config file, or a failed migration after a long pause | [Check the logs](#check-logs) and undo your last *Env Vars* or SFTP change. |
 | **Pod is slow or timing out** | CPU or memory near the limit, heavy background jobs (indexing, imports), or a traffic spike | Check resource usage on your pod card and increase CPU or memory in *⚙️ Edit Pod Settings* > *Resources* if usage is consistently maxed out. |
 | **Custom domain or SSL error** | DNS misconfiguration, Cloudflare SSL/TLS mode, or Cloudflare WAF blocking renewals | Test your pod's default `.pikapod.net` URL first. If that works, the pod is healthy — see [Custom Domains](/manage/custom-domains). |
+| **Pod address doesn't open at all** (no "Pod is Loading..." page) | DNS or network problem between you and the pod, rather than the pod itself | Check that your pod's `.pikapod.net` address (and your custom domain, if you use one) resolves with a DNS lookup tool, then try another network or device. If only the custom domain fails, see [Custom Domains](/manage/custom-domains). |
 | **Blocked or connection timed out from your network** | Your external IP changed while the firewall is active | Open *⚙️ Edit Pod Settings* > *Firewall* and click **Add My IP** (see [Firewall](/manage/firewall)). |
 
 ## Step-by-Step Troubleshooting

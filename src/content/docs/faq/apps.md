@@ -85,3 +85,7 @@ Many apps are configured using environment variables, shown as *Env Vars* in *âš
 Some apps primarily store their data in a database rather than using disk storage. For these apps, the disk usage bar will not be visible in the dashboard, and adding disk storage is not necessary. Examples include apps like Umami Analytics that primarily use database storage.
 
 For database-intensive apps, we automatically allocate sufficient database storage space. Database storage does not count towards your disk usage quota and is provided free of charge under fair use, within normal usage of the app.
+
+### Disk Usage Differs From What the App Shows
+
+The disk usage on your pod card can be higher than the number shown inside the app. This is common for photo and file apps: the app usually counts only the files you uploaded, while the pod's disk usage also includes generated files such as thumbnails, previews, transcoded videos and caches. To see what is using the space, run `du -sh /data/*` in the [Shell](/manage/shell) or browse the folders via [SFTP](/manage/files).
