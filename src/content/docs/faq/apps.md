@@ -63,17 +63,19 @@ Are you an app developer? See [For App Developers](/faq/app-developers) for requ
 
 ## Updating Apps
 
-Providing a stable experience is our top priority, so we don't roll out updates the moment they're released. Instead:
+Providing a stable experience is our top priority, so we take a measured approach to updates rather than rolling them out the moment they're released. All updates are tested in a staging environment before reaching your pod.
 
 **Routine updates**
-- We test each update in a staging environment before making it available to pods.
-- Updates must be a stable release (as defined by the project) and have been available for at least 48 hours.
-- These usually reach your pod within about a week of release, often sooner.
-- If an update includes breaking changes (as defined in the release notes) that may require your attention, we'll email you one week beforehand.
+- Must be a stable release (as defined by the project) and have been available for at least 48 hours.
+- Usually reach your pod within about a week of release, often sooner.
+
+**Major updates & breaking changes**
+- Major releases (e.g. `2.0.0`) can introduce early bugs or migration issues, so we may wait for the next bugfix release (e.g. `2.0.1`) before rolling them out. If no serious issues are reported by early users, we'll usually update within about a week.
+- If an update includes breaking changes (as defined in the release notes) that require your attention, we'll email you one week beforehand.
 
 **Security & urgent bug fixes**
-- We apply these ad-hoc, as soon as the bugfix release is available.
-- The update typically lands within a few hours.
+- Applied ad-hoc, as soon as the upstream fix is available.
+- Typically land within a few hours.
 
 Want to know when your pod updates? Enable notifications under *⚙️ Edit Pod Settings* > *Basics* > *Notify me of updates*.
 
