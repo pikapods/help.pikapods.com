@@ -72,6 +72,7 @@ Providing a stable experience is our top priority, so we take a measured approac
 **Major updates & breaking changes**
 - Major releases (e.g. `2.0.0`) can introduce early bugs or migration issues, so we may wait for the next bugfix release (e.g. `2.0.1`) before rolling them out. If no serious issues are reported by early users, we'll usually update within about a week.
 - If an update includes breaking changes (as defined in the release notes) that require your attention, we'll email you one week beforehand.
+- We can't keep pods on an older version or roll back an update, since updates can include security fixes and database migrations that can't be reversed.
 
 **Security & urgent bug fixes**
 - Applied ad-hoc, as soon as the upstream fix is available.
