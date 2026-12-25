@@ -42,6 +42,7 @@ Setup tips and fixes for specific apps. You can also reach these pages via *FAQ*
 - [Twenty CRM](/apps/twenty)
 - [Umami](/apps/umami)
 - [Uptime Kuma](/apps/uptime-kuma)
+- [Wallabag](/apps/wallabag)
 - [WordPress](/apps/wordpress)
 
 ## App Not Listed?
